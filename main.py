@@ -2,12 +2,16 @@ import pyttsx3
 import speech_recognition as sr
 import datetime
 
-engine = pyttsx3.init()
+# engine = pyttsx3.init()
 recognizer = sr.Recognizer()
 
 def speak(text):
+    engine = pyttsx3.init()
+    # recognizer = sr.Recognizer()
+    print("Assistant:", text)
     engine.say(text)
     engine.runAndWait()
+    engine.stop()
 
 while True:
     with sr.Microphone() as source:
