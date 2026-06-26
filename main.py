@@ -1,3 +1,4 @@
+
 import pyttsx3
 import speech_recognition as sr
 import datetime
@@ -5,26 +6,53 @@ import os
 import webbrowser
 import urllib.parse
 
-# engine = pyttsx3.init()
+# engine = pyttsx3.init("sapi5")
+engine = pyttsx3.init()
 recognizer = sr.Recognizer()
 
 def speak(text):
-    engine = pyttsx3.init("sapi5")
+    # engine = pyttsx3.init("sapi5")
     # recognizer = sr.Recognizer()
     print("Assistant:", text)
     engine.say(text)
     engine.runAndWait()
-    engine.stop()
+    # engine.stop()
+    print("Speak function called")
+    
 
-while True:
+def listen():
     with sr.Microphone() as source:
+        recognizer.adjust_for_ambient_noise(source, duration=1)
         print("Listening...")
-        audio = recognizer.listen(source)
+        try:
+            audio = recognizer.listen(
+                source,
+                timeout=5,
+                phrase_time_limit=8
+            )
+            # recognizer.adjust_for_ambient_noise(source, duration=1)
+            text = recognizer.recognize_google(audio)
+            text = text.lower()
+            print(text)
+            return text
+        except sr.UnknownValueError:
+            print("Sorry, I didn't understand.")
+            return ""
 
-    text = recognizer.recognize_google(audio)
-    text = text.lower()
-    print(text)
+        except sr.RequestError:
+            print("No internet connection.")
+            return ""
 
+        except sr.WaitTimeoutError:
+            print("Listening timed out.")
+            return ""
+
+        except Exception as e:
+            print("Error:", e)
+            return ""
+    
+while True:
+    text = listen()
     if "hello" in text:
         speak("Hello how are you")
     elif "assalam walekum" in text:
@@ -79,33 +107,22 @@ while True:
     elif "search" in text:
         speak("What should I search for?")
         
-        with sr.Microphone() as source:
-            print("Listening...")
-            audio = recognizer.listen(source)
+        text = listen()
+        speak(f"Searching for {text}")
 
-        query = recognizer.recognize_google(audio)
-        print(query)
-
-        speak(f"Searching for {query}")
-
-        url = "https://www.google.com/search?q=" + urllib.parse.quote(query)
+        url = "https://www.google.com/search?q=" + urllib.parse.quote(text)
         webbrowser.open(url)
     elif "open python website" in text:
+        
         speak("opning python website")
         webbrowser.open("https://www.python.org/")
     elif "open youtube and search" in text:
         speak("What should I search for?")
         
-        with sr.Microphone() as source:
-            print("Listening...")
-            audio = recognizer.listen(source)
+        text = listen()
+        speak(f"Searching for {text}")
 
-        query = recognizer.recognize_google(audio)
-        print(query)
-
-        speak(f"Searching for {query}")
-
-        url = "https://www.youtube.com/results?search_query=" + urllib.parse.quote(query)
+        url = "https://www.youtube.com/results?search_query=" + urllib.parse.quote(text)
         # webbrowser.open(url)
         os.startfile(r"C:\Path\To\YouTube.exe")
     elif "open github" in text:
