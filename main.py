@@ -109,15 +109,6 @@ while True:
         
         speak("opning python website")
         webbrowser.open("https://www.python.org/")
-    elif "open youtube and search" in text:
-        speak("What should I search for?")
-        
-        text = listen()
-        speak(f"Searching for {text}")
-
-        url = "https://www.youtube.com/results?search_query=" + urllib.parse.quote(text)
-        webbrowser.open(url)
-        os.startfile(r"C:\Path\To\YouTube.exe")
     elif "open github" in text:
         speak("Opening GitHub")
         webbrowser.open("https://github.com")
@@ -134,5 +125,5 @@ while True:
         speak("Opening Instagram")
         webbrowser.open("https://www.instagram.com")
     else:
-        speak("Sorry, I didn't understand.")
+        speak("Sorry, I didn't catch that. Could you repeat?")
     

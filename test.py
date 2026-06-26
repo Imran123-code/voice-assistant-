@@ -131,8 +131,6 @@ while True:
         speak("What should I search for?")
         
         text = listen()
-        if not text:
-    continue
         speak(f"Searching for {text}")
 
         url = "https://www.google.com/search?q=" + urllib.parse.quote(text)
