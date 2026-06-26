@@ -30,9 +30,21 @@ while True:
     elif "exit" in text:
         speak("Good bye Imran")
         break
+    elif "what is your name" in text:
+        speak("My name is Jarvis.")
+    elif "who made you" in text:
+        speak("Imran created me.")
+    elif "thank you" in text:
+        speak("You're welcome.")
+    elif "bye" in text:
+        speak("Goodbye. Have a nice day.")
+        break
     elif "time" in text:
         current_time = datetime.datetime.now().strftime("%I:%M %p")
         speak(f"The time is {current_time}")
+    elif "date" in text:
+        today = datetime.datetime.now().strftime("%d %B %Y")
+        speak(f"Today's date is {today}")
 
     else:
         speak("Sorry, I didn't understand.")
