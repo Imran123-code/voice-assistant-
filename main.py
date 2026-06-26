@@ -1,12 +1,14 @@
 import pyttsx3
 import speech_recognition as sr
 import datetime
+import os
+import webbrowser
 
 # engine = pyttsx3.init()
 recognizer = sr.Recognizer()
 
 def speak(text):
-    engine = pyttsx3.init()
+    engine = pyttsx3.init("sapi5")
     # recognizer = sr.Recognizer()
     print("Assistant:", text)
     engine.say(text)
@@ -24,6 +26,8 @@ while True:
 
     if "hello" in text:
         speak("Hello how are you")
+    elif "assalam walekum" in text:
+        speak("walikum asalam")
 
     elif "good morning" in text:
         speak("Good Morning")
@@ -49,7 +53,52 @@ while True:
     elif "date" in text:
         today = datetime.datetime.now().strftime("%d %B %Y")
         speak(f"Today's date is {today}")
-
+    elif "open notepad" in text:
+        speak("Opening Notepad")
+        os.system("notepad")
+    elif "open calculator" in text:
+        speak("Opening Calculator")
+        os.system("calc")
+    
+    elif "open paint" in text:
+        speak("Opening Paint")
+        os.system("mspaint")
+    elif "open command prompt" in text:
+        speak("Opening Command Prompt")
+        os.system("start cmd")
+    elif "open file explorer" in text:
+        speak("opening explorer")
+        os.system("explorer")
+    elif "open task manager" in text:
+        speak("opening task manager ")
+        os.system("taskmgr")
+    elif "open chrome" in text:
+        speak("Opening Chrome")
+        os.startfile(r"C:\Program Files\Google\Chrome\Application\chrome.exe")
+    elif "open google" in text:
+        speak("Opening Google")
+        webbrowser.open("https://www.google.com")
+    elif "open python website" in text:
+        speak("opning python website")
+        webbrowser.open("https://www.python.org/")
+    elif "open youtube" in text:
+        speak("Opening YouTube")
+        webbrowser.open("https://www.youtube.com")
+    elif "open github" in text:
+        speak("Opening GitHub")
+        webbrowser.open("https://github.com")
+    elif "open chat g p t" in text:
+        speak("Opening ChatGPT")
+        webbrowser.open("https://chat.openai.com")
+    elif "open linkedin" in text:
+        speak("Opening LinkedIn")
+        webbrowser.open("https://www.linkedin.com")
+    elif "open facebook" in text:
+        speak("Opening Facebook")
+        webbrowser.open("https://www.facebook.com")
+    elif "open instagram" in text:
+        speak("Opening Instagram")
+        webbrowser.open("https://www.instagram.com")
     else:
         speak("Sorry, I didn't understand.")
     
