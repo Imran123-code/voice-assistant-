@@ -3,6 +3,7 @@ import speech_recognition as sr
 import datetime
 import os
 import webbrowser
+import urllib.parse
 
 # engine = pyttsx3.init()
 recognizer = sr.Recognizer()
@@ -75,9 +76,20 @@ while True:
     elif "open chrome" in text:
         speak("Opening Chrome")
         os.startfile(r"C:\Program Files\Google\Chrome\Application\chrome.exe")
-    elif "open google" in text:
-        speak("Opening Google")
-        webbrowser.open("https://www.google.com")
+    elif "search" in text:
+        speak("What should I search for?")
+        
+        with sr.Microphone() as source:
+            print("Listening...")
+            audio = recognizer.listen(source)
+
+        query = recognizer.recognize_google(audio)
+        print(query)
+
+        speak(f"Searching for {query}")
+
+        url = "https://www.google.com/search?q=" + urllib.parse.quote(query)
+        webbrowser.open(url)
     elif "open python website" in text:
         speak("opning python website")
         webbrowser.open("https://www.python.org/")
