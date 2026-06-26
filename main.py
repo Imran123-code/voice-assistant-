@@ -1,4 +1,3 @@
-
 import pyttsx3
 import speech_recognition as sr
 import datetime
@@ -6,18 +5,13 @@ import os
 import webbrowser
 import urllib.parse
 
-# engine = pyttsx3.init("sapi5")
 engine = pyttsx3.init()
 recognizer = sr.Recognizer()
 
 def speak(text):
-    # engine = pyttsx3.init("sapi5")
-    # recognizer = sr.Recognizer()
     print("Assistant:", text)
     engine.say(text)
     engine.runAndWait()
-    # engine.stop()
-    print("Speak function called")
     
 
 def listen():
@@ -30,7 +24,6 @@ def listen():
                 timeout=5,
                 phrase_time_limit=8
             )
-            # recognizer.adjust_for_ambient_noise(source, duration=1)
             text = recognizer.recognize_google(audio)
             text = text.lower()
             print(text)
@@ -123,7 +116,7 @@ while True:
         speak(f"Searching for {text}")
 
         url = "https://www.youtube.com/results?search_query=" + urllib.parse.quote(text)
-        # webbrowser.open(url)
+        webbrowser.open(url)
         os.startfile(r"C:\Path\To\YouTube.exe")
     elif "open github" in text:
         speak("Opening GitHub")
