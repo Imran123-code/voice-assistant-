@@ -40,7 +40,7 @@ while True:
         speak("Good bye Imran")
         break
     elif "what is your name" in text:
-        speak("My name is Jarvis.")
+        speak("My name is Cryon.")
     elif "who made you" in text:
         speak("Imran created me.")
     elif "thank you" in text:
@@ -60,7 +60,7 @@ while True:
     elif "open calculator" in text:
         speak("Opening Calculator")
         os.system("calc")
-    
+
     elif "open paint" in text:
         speak("Opening Paint")
         os.system("mspaint")
