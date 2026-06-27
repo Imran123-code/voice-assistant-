@@ -10,6 +10,8 @@ import urllib.parse
 speak("how can i help you sir.")
 while True:
     text = listen()
+    if not text:
+        continue
     if "hello" in text:
         speak("Hello how are you")
     elif "assalam walekum" in text:
@@ -65,6 +67,8 @@ while True:
         speak("What should I search for?")
         
         text = listen()
+        if not text:
+            continue
         speak(f"Searching for {text}")
 
         url = "https://www.google.com/search?q=" + urllib.parse.quote(text)
@@ -106,8 +110,27 @@ while True:
     elif "pause music" in text:
         speak("Pausing music")
         pyautogui.press("playpause")
+    elif "next song" in text:
+        speak("Playing next song")
+        pyautogui.press("nexttrack")
+
+    elif "previous song" in text:
+        speak("Playing previous song")
+        pyautogui.press("prevtrack")
+
+    elif "volume up" in text:
+        speak("Increasing volume")
+        pyautogui.press("volumeup")
+
+    elif "volume down" in text:
+        speak("Decreasing volume")
+        pyautogui.press("volumedown")
+
+    elif "mute" in text:
+        speak("Muting volume")
+        pyautogui.press("volumemute")
     #writing funtionality 
-    elif "123" in text:
+    elif "write" in text:
         speak("What should I write?")
 
         query = listen()
