@@ -60,7 +60,7 @@ while True:
     elif "open task manager" in text:
         speak("opening task manager ")
         os.system("taskmgr")
-    elif "open chrome" in text:
+    elif any(cmd in text for cmd in ["open chrome", "start chrome", "launch chrome"]):
         speak("Opening Chrome")
         os.startfile(r"C:\Program Files\Google\Chrome\Application\chrome.exe")
     elif "search" in text:
