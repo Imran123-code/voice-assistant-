@@ -104,16 +104,12 @@ while True:
 
         url = "https://www.youtube.com/results?search_query=" + urllib.parse.quote(query)
         webbrowser.open(url)
-    elif "play music" in text:
-        speak("Playing music")
-        pyautogui.press("playpause")
-    elif "pause music" in text:
-        speak("Pausing music")
+    elif "play music" in text or "pause music" in text:
+        speak("Okay")
         pyautogui.press("playpause")
     elif "next song" in text:
         speak("Playing next song")
         pyautogui.press("nexttrack")
-
     elif "previous song" in text:
         speak("Playing previous song")
         pyautogui.press("prevtrack")
