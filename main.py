@@ -1,5 +1,6 @@
 from Speech import speak, listen
 import pyautogui
+import pygetwindow as gw
 import datetime
 import time
 import os
@@ -21,7 +22,7 @@ while True:
         speak("I am fine")
 
     elif "exit" in text:
-        speak("Good bye Imran")
+        speak("Good bye sir")
         break
     elif "what is your name" in text:
         speak("My name is jarvis.")
@@ -118,11 +119,17 @@ while True:
 
         speak("Writing now")
 
-        os.system("notepad")
+        # os.system("notepad")
+        os.startfile("notepad.exe")
 
         time.sleep(2)
 
-        pyautogui.click()          # Click inside Notepad
+        notepad = gw.getWindowsWithTitle("Untitled - Notepad")[0]
+
+        notepad.activate()
+
+        time.sleep(1)
+
         pyautogui.write(query, interval=0.05)
     else:
         speak("Sorry, I didn't catch that. Could you repeat?")
