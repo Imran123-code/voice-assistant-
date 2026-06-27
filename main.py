@@ -1,10 +1,11 @@
 from Speech import speak, listen
+import pyautogui
 import datetime
 import os
 import webbrowser
 import urllib.parse
 
-    
+speak("how can i help you sir.")
 while True:
     text = listen()
     if "hello" in text:
@@ -67,7 +68,6 @@ while True:
         url = "https://www.google.com/search?q=" + urllib.parse.quote(text)
         webbrowser.open(url)
     elif "open python website" in text:
-        
         speak("opning python website")
         webbrowser.open("https://www.python.org/")
     elif "open github" in text:
@@ -85,6 +85,25 @@ while True:
     elif "open instagram" in text:
         speak("Opening Instagram")
         webbrowser.open("https://www.instagram.com")
+    # adding music controls 
+    elif "open youtube" in text:
+        speak("What should I search for?")
+
+        query = listen()
+
+        if not query:
+            continue
+
+        speak(f"Searching for {query}")
+
+        url = "https://www.youtube.com/results?search_query=" + urllib.parse.quote(query)
+        webbrowser.open(url)
+    elif "play music" in text:
+        speak("Playing music")
+        pyautogui.press("playpause")
+    elif "pause music" in text:
+        speak("Pausing music")
+        pyautogui.press("playpause")
     else:
         speak("Sorry, I didn't catch that. Could you repeat?")
     
