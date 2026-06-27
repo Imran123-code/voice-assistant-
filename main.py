@@ -131,6 +131,34 @@ while True:
         time.sleep(1)
 
         pyautogui.write(query, interval=0.05)
+    # adding some file functionality 
+    elif "save file" in text:
+        speak("Saving file")
+        pyautogui.hotkey("ctrl", "s")
+    elif "copy" in text:
+        speak("Copying")
+        pyautogui.hotkey("ctrl", "c")
+    elif "paste" in text:
+        speak("Pasting")
+        pyautogui.hotkey("ctrl", "v")
+    elif "cut" in text:
+        speak("Cutting")
+        pyautogui.hotkey("ctrl", "x")
+    elif "undo" in text:
+        speak("Undo")
+        pyautogui.hotkey("ctrl", "z")
+    elif "redo" in text:
+        speak("Redo")
+        pyautogui.hotkey("ctrl", "y")
+    elif "select all" in text:
+        speak("Selecting all")
+        pyautogui.hotkey("ctrl", "a")
+    elif "new file" in text:
+        speak("Creating new file")
+        pyautogui.hotkey("ctrl", "n")
+    elif "press" in text:
+        speak("Pressing Enter")
+        pyautogui.press("enter")
     else:
         speak("Sorry, I didn't catch that. Could you repeat?")
     
