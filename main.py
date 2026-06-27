@@ -1,6 +1,7 @@
 from Speech import speak, listen
 import pyautogui
 import datetime
+import time
 import os
 import webbrowser
 import urllib.parse
@@ -104,6 +105,25 @@ while True:
     elif "pause music" in text:
         speak("Pausing music")
         pyautogui.press("playpause")
+    #writing funtionality 
+    elif "123" in text:
+        speak("What should I write?")
+
+        query = listen()
+
+        if not query:
+            continue
+
+        print(repr(query))
+
+        speak("Writing now")
+
+        os.system("notepad")
+
+        time.sleep(2)
+
+        pyautogui.click()          # Click inside Notepad
+        pyautogui.write(query, interval=0.05)
     else:
         speak("Sorry, I didn't catch that. Could you repeat?")
     
