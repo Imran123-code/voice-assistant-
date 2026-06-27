@@ -159,6 +159,26 @@ while True:
     elif "press" in text:
         speak("Pressing Enter")
         pyautogui.press("enter")
+    # window controls
+    elif "close window" in text:
+        speak("Closing window")
+        pyautogui.hotkey("alt", "f4")
+    elif "minimize window" in text:
+        speak("Minimizing window")
+        pyautogui.hotkey("win", "down")
+    elif "maximise window" in text:
+        speak("Maximizing window")
+        pyautogui.hotkey("win", "up")
+    elif "switch window" in text:
+        speak("Switching window")
+        pyautogui.hotkey("alt", "tab")
+    elif "show desktop" in text:
+        speak("Showing desktop")
+        pyautogui.hotkey("win", "d")
+    elif "task view" in text:
+        speak("Opening task view")
+        pyautogui.hotkey("win", "tab")
     else:
+
         speak("Sorry, I didn't catch that. Could you repeat?")
     
