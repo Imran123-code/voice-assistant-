@@ -60,7 +60,7 @@ while True:
     elif "open task manager" in text:
         speak("opening task manager ")
         os.system("taskmgr")
-    elif any(cmd in text for cmd in ["open chrome", "start chrome", "launch chrome"]):
+    elif "open chrome" in text:
         speak("Opening Chrome")
         os.startfile(r"C:\Program Files\Google\Chrome\Application\chrome.exe")
     elif "search" in text:
@@ -104,8 +104,11 @@ while True:
 
         url = "https://www.youtube.com/results?search_query=" + urllib.parse.quote(query)
         webbrowser.open(url)
-    elif "play music" in text or "pause music" in text:
-        speak("Okay")
+    elif "play music" in text:
+        speak("Playing music")
+        pyautogui.press("playpause")
+    elif "pause music" in text:
+        speak("Pausing music")
         pyautogui.press("playpause")
     elif "next song" in text:
         speak("Playing next song")
